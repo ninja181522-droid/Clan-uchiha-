@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clan Uchihua — Lignée de la Braise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ====================== TOKENS ====================== */
+:root{
+  --ash:        #0B0907;
+  --char:       #161009;
+  --panel:      #1C140D;
+  --panel-2:    #221808;
+  --ember:      #C9622A;
+  --ember-soft: #E08A4A;
+  --blood:      #7A2E1E;
+  --sand:       #E8C9A0;
+  --sand-dim:   #B79A78;
+  --line:       #3D2B1F;
+  --line-soft:  rgba(201,98,42,0.18);
+
+  --display: 'Cormorant Garamond', serif;
+  --body:    'Sora', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+
+  --maxw: 1180px;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ash);
+  color:var(--sand);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Texture de cendre en fond, partout */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,98,42,0.10), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(122,46,30,0.12), transparent 60%);
+}
+body::after{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection{ background:var(--ember); color:var(--ash); }
+
+a{ color:inherit; text-decoration:none; }
+
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:var(--ash); }
+::-webkit-scrollbar-thumb{ background:var(--line); border-radius:0; }
+::-webkit-scrollbar-thumb:hover{ background:var(--ember); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+}
+
+:focus-visible{
+  outline:2px solid var(--ember);
+  outline-offset:3px;
+}
+
+/* ====================== UTILITAIRES ====================== */
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--ember-soft);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px; height:1px;
+  background:var(--ember);
+  display:inline-block;
+}
+h1,h2,h3{
+  font-family:var(--display);
+  font-weight:600;
+  letter-spacing:0.01em;
+  color:var(--sand);
+}
+.section{
+  position:relative;
+  padding:120px 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.section-head{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  margin-bottom:64px;
+  max-width:680px;
+}
+.section-head h2{ font-size:clamp(32px, 4vw, 48px); }
+.section-head p{ color:var(--sand-dim); font-size:17px; max-width:60ch; }
+
+/* séparateur sceau */
+.seal-divider{
+  display:flex; align-items:center; justify-content:center;
+  padding:14px 0;
+}
+.seal-divider svg{ width:34px; height:34px; opacity:0.7; }
+
+/* ====================== NAV ====================== */
+header{
+  position:fixed; top:0; left:0; right:0;
+  z-index:50;
+  backdrop-filter:blur(10px);
+  background:rgba(11,9,7,0.72);
+  border-bottom:1px solid var(--line-soft);
+}
+nav.wrap{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:18px; padding-bottom:18px;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+  font-family:var(--display);
+  font-size:21px;
+  letter-spacing:0.04em;
+  color:var(--sand);
+}
+.brand svg{ width:28px; height:28px; }
+.brand strong{ color:var(--ember-soft); font-weight:600; }
+
+.navlinks{ display:flex; gap:36px; align-items:center; }
+.navlinks a{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--sand-dim);
+  position:relative;
+  padding:4px 0;
+  transition:color .25s ease;
+}
+.navlinks a::after{
+  content:"";
+  position:absolute; left:0; right:100%; bottom:-2px;
+  height:1px; background:var(--ember);
+  transition:right .3s ease;
+}
+.navlinks a:hover{ color:var(--sand); }
+.navlinks a:hover::after{ right:0; }
+
+.navtoggle{
+  display:none;
+  background:none; border:1px solid var(--line);
+  width:38px; height:38px;
+  color:var(--sand);
+  cursor:pointer;
+  align-items:center; justify-content:center;
+}
+
+/* ====================== HERO ====================== */
+.hero{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:160px 24px 100px;
+  overflow:hidden;
+}
+
+.hero-seal-wrap{
+  position:relative;
+  width:min(440px, 70vw);
+  aspect-ratio:1;
+  margin-bottom:40px;
+  display:flex; align-items:center; justify-content:center;
+}
+.hero-seal-wrap .glow{
+  position:absolute; inset:-20%;
+  background:radial-gradient(circle, rgba(201,98,42,0.35), transparent 65%);
+  filter:blur(20px);
+  animation:breathe 6s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{ opacity:0.55; transform:scale(1); }
+  50%{ opacity:0.9; transform:scale(1.06); }
+}
+.hero-seal-wrap svg{
+  position:relative; z-index:1;
+  width:100%; height:100%;
+}
+
+.seal-line{
+  fill:none;
+  stroke:var(--ember-soft);
+  stroke-width:1.1;
+  stroke-linecap:round;
+  stroke-dasharray:1400;
+  stroke-dashoffset:1400;
+  animation:draw 2.6s cubic-bezier(.65,0,.35,1) forwards;
+}
+.seal-line.delay1{ animation-delay:.3s; stroke:var(--ember); }
+.seal-line.delay2{ animation-delay:.7s; stroke:var(--blood); stroke-width:1; }
+.seal-fill{
+  fill:var(--ember);
+  opacity:0;
+  animation:fadein 1.2s ease forwards;
+  animation-delay:2.2s;
+}
+@keyframes draw{ to{ stroke-dashoffset:0; } }
+@keyframes fadein{ to{ opacity:1; } }
+
+.hero h1{
+  font-size:clamp(48px, 8vw, 96px);
+  line-height:0.98;
+  letter-spacing:0.01em;
+  color:var(--sand);
+  text-shadow:0 0 60px rgba(201,98,42,0.25);
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--ember-soft);
+}
+.hero .subtitle{
+  margin-top:22px;
+  font-family:var(--mono);
+  font-size:13px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--sand-dim);
+}
+.hero .desc{
+  margin-top:28px;
+  max-width:56ch;
+  color:var(--sand-dim);
+  font-size:17px;
+}
+
+.hero-cta{
+  margin-top:48px;
+  display:flex; gap:18px; flex-wrap:wrap; justify-content:center;
+}
+.btn{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  padding:15px 30px;
+  border:1px solid var(--line);
+  cursor:pointer;
+  background:transparent;
+  color:var(--sand);
+  transition:all .3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.btn.primary{
+  background:var(--ember);
+  border-color:var(--ember);
+  color:var(--ash);
+  font-weight:500;
+}
+.btn.primary:hover{
+  background:var(--ember-soft);
+  border-color:var(--ember-soft);
+  box-shadow:0 0 30px rgba(201,98,42,0.4);
+}
+.btn.ghost:hover{
+  border-color:var(--ember);
+  color:var(--ember-soft);
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:36px; left:50%;
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  color:var(--sand-dim);
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{
+  0%,100%{ transform:translate(-50%,0); }
+  50%{ transform:translate(-50%,8px); }
+}
+.scroll-cue .stick{
+  width:1px; height:34px;
+  background:linear-gradient(to bottom, var(--ember), transparent);
+}
+
+/* ====================== LORE ====================== */
+.lore-grid{
+  display:grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap:80px;
+  align-items:start;
+}
+.lore-text p{
+  color:var(--sand-dim);
+  font-size:16.5px;
+  margin-bottom:20px;
+  max-width:62ch;
+}
+.lore-text p strong{ color:var(--sand); font-weight:500; }
+.lore-text .drop{
+  font-family:var(--display);
+  font-size:21px;
+  color:var(--sand);
+  font-style:italic;
+  border-left:2px solid var(--ember);
+  padding-left:22px;
+  margin:32px 0;
+  max-width:50ch;
+}
+
+.era-list{
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid var(--line);
+}
+.era{
+  display:grid;
+  grid-template-columns: 90px 1fr;
+  gap:24px;
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+}
+.era .year{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--ember-soft);
+  letter-spacing:0.05em;
+  padding-top:2px;
+}
+.era h3{ font-size:20px; margin-bottom:6px; color:var(--sand); }
+.era p{ color:var(--sand-dim); font-size:14.5px; }
+
+/* ====================== TECHNIQUES ====================== */
+.tech-filter{
+  display:flex; gap:10px; flex-wrap:wrap; margin-bottom:44px;
+}
+.tech-filter button{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:9px 18px;
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--sand-dim);
+  cursor:pointer;
+  transition:all .25s ease;
+}
+.tech-filter button:hover{ color:var(--sand); border-color:var(--ember-soft); }
+.tech-filter button.active{
+  background:var(--ember);
+  border-color:var(--ember);
+  color:var(--ash);
+}
+
+.tech-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.tech-card{
+  background:var(--panel);
+  padding:34px 28px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  transition:background .3s ease;
+  position:relative;
+}
+.tech-card:hover{ background:var(--panel-2); }
+.tech-card .tier{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--blood);
+}
+.tech-card.tier-rang-s .tier{ color:var(--ember); }
+.tech-card h3{
+  font-size:23px;
+  color:var(--sand);
+  line-height:1.2;
+}
+.tech-card .jp{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--sand-dim);
+  opacity:0.7;
+}
+.tech-card p{
+  font-size:14.5px;
+  color:var(--sand-dim);
+  flex-grow:1;
+}
+.tech-card .icon{
+  width:30px; height:30px;
+  opacity:0.85;
+  margin-bottom:4px;
+}
+.tech-card .cost{
+  display:flex; gap:16px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--sand-dim);
+  border-top:1px solid var(--line);
+  padding-top:14px;
+  margin-top:4px;
+}
+.tech-card .cost b{ color:var(--ember-soft); font-weight:500; }
+
+/* ====================== HIERARCHIE ====================== */
+.org{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.org-row{
+  display:grid;
+  grid-template-columns: 220px 1fr;
+  border-top:1px solid var(--line);
+  padding:30px 0;
+  gap:30px;
+}
+.org-row:last-child{ border-bottom:1px solid var(--line); }
+.org-rank{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:26px;
+  color:var(--ember-soft);
+}
+.org-rank .count{
+  display:block;
+  font-family:var(--mono);
+  font-style:normal;
+  font-size:11px;
+  color:var(--sand-dim);
+  letter-spacing:0.1em;
+  margin-top:6px;
+  text-transform:uppercase;
+}
+.org-desc p{ color:var(--sand-dim); font-size:15px; max-width:62ch; }
+.org-desc .names{
+  margin-top:12px;
+  display:flex; gap:10px; flex-wrap:wrap;
+}
+.org-desc .names span{
+  font-family:var(--mono);
+  font-size:11.5px;
+  border:1px solid var(--line);
+  padding:5px 12px;
+  color:var(--sand);
+}
+
+/* ====================== VESTIGES (galerie) ====================== */
+.vest-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:18px;
+}
+.vest-card{
+  border:1px solid var(--line);
+  padding:24px 20px;
+  background:var(--panel);
+  min-height:200px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .3s ease, border-color .3s ease;
+}
+.vest-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--ember-soft);
+}
+.vest-card .mark{ width:26px; height:26px; opacity:0.8; }
+.vest-card h3{ font-size:18px; margin-top:18px; }
+.vest-card p{ font-size:13px; color:var(--sand-dim); margin-top:8px; }
+
+/* ====================== REJOINDRE ====================== */
+.join{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.join h2{ font-size:clamp(30px,4vw,44px); margin-bottom:20px; }
+.join p{ color:var(--sand-dim); font-size:16px; margin-bottom:28px; max-width:50ch; }
+.creed{
+  border:1px solid var(--line);
+  padding:40px;
+  background:var(--panel);
+  position:relative;
+}
+.creed::before{
+  content:"";
+  position:absolute; top:-1px; left:-1px;
+  width:20px; height:20px;
+  border-top:1.5px solid var(--ember);
+  border-left:1.5px solid var(--ember);
+}
+.creed::after{
+  content:"";
+  position:absolute; bottom:-1px; right:-1px;
+  width:20px; height:20px;
+  border-bottom:1.5px solid var(--ember);
+  border-right:1.5px solid var(--ember);
+}
+.creed .eyebrow{ margin-bottom:22px; }
+.creed ol{
+  list-style:none;
+  display:flex; flex-direction:column; gap:18px;
+}
+.creed li{
+  display:grid;
+  grid-template-columns:28px 1fr;
+  gap:14px;
+  font-size:15px;
+  color:var(--sand-dim);
+}
+.creed li b{
+  font-family:var(--mono);
+  color:var(--ember-soft);
+  font-weight:500;
+}
+.creed li span{ color:var(--sand); }
+
+/* ====================== FOOTER ====================== */
+footer{
+  padding:60px 0 40px;
+  position:relative;
+  z-index:1;
+}
+.footer-top{
+  display:flex; justify-content:space-between; align-items:flex-start;
+  flex-wrap:wrap; gap:40px;
+  margin-bottom:50px;
+}
+.footer-brand{
+  display:flex; align-items:center; gap:12px;
+  font-family:var(--display);
+  font-size:19px;
+}
+.footer-brand svg{ width:24px; height:24px; }
+.footer-cols{ display:flex; gap:64px; flex-wrap:wrap; }
+.footer-col h4{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--sand-dim);
+  margin-bottom:14px;
+}
+.footer-col a{
+  display:block;
+  font-size:14px;
+  color:var(--sand);
+  opacity:0.8;
+  margin-bottom:10px;
+  transition:opacity .2s ease, color .2s ease;
+}
+.footer-col a:hover{ opacity:1; color:var(--ember-soft); }
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:28px; border-top:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--sand-dim);
+  flex-wrap:wrap; gap:12px;
+}
+
+/* ====================== REVEAL ON SCROLL ====================== */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .8s ease, transform .8s ease;
+}
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width:980px){
+  .lore-grid{ grid-template-columns:1fr; gap:50px; }
+  .tech-grid{ grid-template-columns:repeat(2,1fr); }
+  .vest-grid{ grid-template-columns:repeat(2,1fr); }
+  .join{ grid-template-columns:1fr; gap:50px; }
+  .org-row{ grid-template-columns:1fr; gap:10px; }
+}
+@media (max-width:720px){
+  .navlinks{
+    position:fixed; top:64px; left:0; right:0;
+    background:var(--char);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    padding:24px 32px;
+    gap:20px;
+    transform:translateY(-130%);
+    transition:transform .35s ease;
+  }
+  .navlinks.open{ transform:translateY(0); }
+  .navtoggle{ display:flex; }
+  .tech-grid{ grid-template-columns:1fr; }
+  .vest-grid{ grid-template-columns:1fr 1fr; }
+  .section{ padding:80px 0; }
+  .wrap{ padding:0 20px; }
+}
+@media (max-width:480px){
+  .vest-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#C9622A" stroke-width="2"/>
+        <path d="M50 14 L50 86 M14 50 L86 50" stroke="#7A2E1E" stroke-width="1.4"/>
+        <circle cx="50" cy="50" r="10" fill="#C9622A"/>
+      </svg>
+      <span><strong>Uchihua</strong></span>
+    </div>
+    <div class="navlinks" id="navlinks">
+      <a href="#accueil">Accueil</a>
+      <a href="#lore">Lore</a>
+      <a href="#techniques">Techniques</a>
+      <a href="#hierarchie">Hiérarchie</a>
+      <a href="#vestiges">Vestiges</a>
+      <a href="#rejoindre">Rejoindre</a>
+    </div>
+    <button class="navtoggle" id="navtoggle" aria-label="Ouvrir le menu">
+      <svg width="18" height="14" viewBox="0 0 18 14"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil">
+  <div class="hero-seal-wrap">
+    <div class="glow"></div>
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="seal-line" cx="100" cy="100" r="86"/>
+      <circle class="seal-line delay1" cx="100" cy="100" r="62"/>
+      <path class="seal-line delay2" d="M100 14 L100 38 M100 162 L100 186 M14 100 L38 100 M162 100 L186 100"/>
+      <path class="seal-line delay2" d="M100 38 C 130 50, 130 90, 100 100 C 70 110, 70 150, 100 162"/>
+      <path class="seal-line delay1" d="M100 38 C 70 50, 70 90, 100 100 C 130 110, 130 150, 100 162"/>
+      <circle class="seal-fill" cx="100" cy="100" r="9"/>
+    </svg>
+  </div>
+
+  <h1>Clan <em>Uchihua</em></h1>
+  <p class="subtitle">Lignée de la braise — gardiens du sceau immuable</p>
+  <p class="desc">Depuis sept générations, le sang des Uchihua porte en lui la mémoire du feu premier. Ils ne combattent pas pour la gloire — ils combattent parce que le sceau l'exige, et que le sceau n'oublie rien.</p>
+
+  <div class="hero-cta">
+    <a href="#lore" class="btn primary">Découvrir le lore</a>
+    <a href="#techniques" class="btn ghost">Voir les techniques</a>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Défiler</span>
+    <span class="stick"></span>
+  </div>
+</section>
+
+<!-- ============ LORE ============ -->
+<section class="section" id="lore">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Le Lore</span>
+      <h2>Une lignée née d'un pacte qu'on ne renie pas</h2>
+      <p>L'histoire des Uchihua n'est pas celle d'un peuple conquérant, mais celle d'une dette transmise de génération en génération — et du prix qu'il faut payer pour la tenir.</p>
+    </div>
+
+    <div class="lore-grid">
+      <div class="lore-text reveal">
+        <p>On raconte que les Uchihua descendent d'un forgeron sans nom qui, lors du <strong>Grand Embrasement</strong>, scella un incendie capable d'engloutir trois provinces à l'intérieur de son propre regard. Le feu ne s'éteignit jamais vraiment : il se transmit, de paupière en paupière, à chaque enfant du sang du forgeron.</p>
+        <p class="drop">« Nous ne possédons pas le feu. Le feu nous possède, et nous le tenons en respect. »</p>
+        <p>Ce pacte est devenu le socle du clan : chaque Uchihua naît avec une braise dormante derrière les yeux, invisible jusqu'à ce qu'un deuil, une rage ou une révélation la réveille. C'est ce réveil — le <strong>Seuil</strong> — qui marque le véritable passage à l'âge adulte dans le clan, bien plus que n'importe quel rite initiatique.</p>
+        <p>Longtemps alliés du clan de l'Eau-Profonde, les Uchihua ont vu cette alliance se briser lors de la <strong>Nuit des Cendres Blanches</strong>, un conflit dont les causes exactes restent débattues même au sein du clan. Depuis, ils vivent retirés dans les hauteurs du Mont Kaen, gardiens d'un sceau qu'ils refusent de laisser éteindre — et que beaucoup, à l'extérieur, aimeraient bien voir disparaître.</p>
+      </div>
+
+      <div class="era-list">
+        <div class="era">
+          <span class="year">An 0</span>
+          <div>
+            <h3>Le Grand Embrasement</h3>
+            <p>Le forgeron sans nom scelle l'incendie originel. Naissance du pacte de sang.</p>
+          </div>
+        </div>
+        <div class="era">
+          <span class="year">An 140</span>
+          <div>
+            <h3>Fondation du Mont Kaen</h3>
+            <p>Les sept premières familles s'installent autour du sceau et bâtissent le sanctuaire.</p>
+          </div>
+        </div>
+        <div class="era">
+          <span class="year">An 286</span>
+          <div>
+            <h3>Alliance de l'Eau-Profonde</h3>
+            <p>Pacte de non-agression avec le clan voisin, scellé par un double mariage.</p>
+          </div>
+        </div>
+        <div class="era">
+          <span class="year">An 341</span>
+          <div>
+            <h3>Nuit des Cendres Blanches</h3>
+            <p>Rupture brutale de l'alliance. Le clan se replie et ferme ses frontières.</p>
+          </div>
+        </div>
+        <div class="era">
+          <span class="year">Auj.</span>
+          <div>
+            <h3>L'Ère du Silence</h3>
+            <p>Les Uchihua observent, forment leurs héritiers, et attendent que le sceau parle à nouveau.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seal-divider" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#C9622A" stroke-width="2"/><circle cx="50" cy="50" r="6" fill="#C9622A"/></svg>
+</div>
+
+<!-- ============ TECHNIQUES ============ -->
+<section class="section" id="techniques">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Arts du Clan</span>
+      <h2>Les techniques de la braise</h2>
+      <p>Chaque art Uchihua se paie : en chakra, en lucidité, ou en années de vie. Le clan classe ses techniques par rang, du plus accessible au plus interdit.</p>
+    </div>
+
+    <div class="tech-filter reveal" role="tablist" aria-label="Filtrer les techniques par rang">
+      <button class="active" data-filter="all">Toutes</button>
+      <button data-filter="rang-c">Rang C</button>
+      <button data-filter="rang-b">Rang B</button>
+      <button data-filter="rang-a">Rang A</button>
+      <button data-filter="rang-s">Rang S</button>
+    </div>
+
+    <div class="tech-grid reveal" id="techGrid">
+
+      <article class="tech-card" data-rank="rang-c">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M4 12h16" stroke="#C9622A" stroke-width="1.4"/></svg>
+        <span class="tier">Rang C</span>
+        <h3>Souffle-Tison</h3>
+        <span class="jp">Hi-no-Iki</span>
+        <p>Première technique enseignée à tout enfant ayant franchi le Seuil. Un souffle court qui embrase l'air sur quelques mètres — plus un outil d'entraînement qu'une arme.</p>
+        <div class="cost"><span>Chakra <b>Faible</b></span><span>Risque <b>Nul</b></span></div>
+      </article>
+
+      <article class="tech-card" data-rank="rang-c">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#C9622A" stroke-width="1.4"/></svg>
+        <span class="tier">Rang C</span>
+        <h3>Œil-Veilleur</h3>
+        <span class="jp">Mehari-Gan</span>
+        <p>Active brièvement la braise dans le regard pour percevoir la chaleur résiduelle d'un passage récent — traces de pas, d'une torche éteinte, d'un corps encore tiède.</p>
+        <div class="cost"><span>Chakra <b>Modéré</b></span><span>Risque <b>Faible</b></span></div>
+      </article>
+
+      <article class="tech-card" data-rank="rang-b">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="#C9622A" stroke-width="1.4"/><circle cx="12" cy="12" r="4" stroke="#C9622A" stroke-width="1.4"/></svg>
+        <span class="tier">Rang B</span>
+        <h3>Mur de Cendre</h3>
+        <span class="jp">Hai-no-Kabe</span>
+        <p>Projette un rideau de cendre brûlante qui se solidifie au contact de l'air, formant un mur temporaire. Technique défensive standard des éclaireurs du clan.</p>
+        <div class="cost"><span>Chakra <b>Élevé</b></span><span>Risque <b>Modéré</b></span></div>
+      </article>
+
+      <article class="tech-card" data-rank="rang-b">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" stroke="#C9622A" stroke-width="1.2"/></svg>
+        <span class="tier">Rang B</span>
+        <h3>Pas de l'Étincelle</h3>
+        <span class="jp">Hibana-Ho</span>
+        <p>Déplacement explosif sur de courtes distances, laissant une traînée d'étincelles. Très utilisée pour rompre un combat rapproché ou couvrir une retraite.</p>
+        <div class="cost"><span>Chakra <b>Élevé</b></span><span>Risque <b>Modéré</b></span></div>
+      </article>
+
+      <article class="tech-card" data-rank="rang-a">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3C8 8 6 11 6 14a6 6 0 0012 0c0-3-2-6-6-11z" stroke="#C9622A" stroke-width="1.3"/></svg>
+        <span class="tier">Rang A</span>
+        <h3>Colonne du Forgeron</h3>
+        <span class="jp">Kaji-no-Hashira</span>
+        <p>Fait jaillir un pilier de flamme concentrée capable de faire fondre un acier de qualité moyenne. Réservée aux porteurs confirmés ; l'usage excessif laisse des cicatrices oculaires irréversibles.</p>
+        <div class="cost"><span>Chakra <b>Critique</b></span><span>Risque <b>Élevé</b></span></div>
+      </article>
+
+      <article class="tech-card" data-rank="rang-a">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 4l16 16M20 4L4 20" stroke="#C9622A" stroke-width="1.3"/></svg>
+        <span class="tier">Rang A</span>
+        <h3>Lecture du Brasier</h3>
+        <span class="jp">Honoo-Yomi</span>
+        <p>Permet de lire, dans les flammes d'un feu allumé par un autre Uchihua, un fragment de son intention immédiate. Technique de contre-espionnage interne, rarement enseignée hors du sanctuaire.</p>
+        <div class="cost"><span>Chakra <b>Élevé</b></span><span>Risque <b>Élevé</b></span></div>
+      </article>
+
+      <article class="tech-card tier-rang-s" data-rank="rang-s">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#C9622A" stroke-width="1.4"/><circle cx="12" cy="12" r="3" fill="#C9622A"/></svg>
+        <span class="tier">Rang S — Interdite</span>
+        <h3>Éveil du Sceau</h3>
+        <span class="jp">Fuuin-Kaihou</span>
+        <p>Libère totalement la braise originelle du Grand Embrasement. Aucun porteur recensé n'a survécu indemne à son second usage. Son invocation est strictement encadrée par le Conseil des Cendres.</p>
+        <div class="cost"><span>Chakra <b>Vital</b></span><span>Risque <b>Mortel</b></span></div>
+      </article>
+
+      <article class="tech-card tier-rang-s" data-rank="rang-s">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke="#C9622A" stroke-width="1.3"/></svg>
+        <span class="tier">Rang S — Interdite</span>
+        <h3>Linceul d'Ambre</h3>
+        <span class="jp">Kohaku-Kyoukatabira</span>
+        <p>Fige un ennemi entier dans une résine de feu solidifié, le préservant vivant mais inerte pour des décennies. Technique de dernier recours, jamais employée hors des grandes crises du clan.</p>
+        <div class="cost"><span>Chakra <b>Vital</b></span><span>Risque <b>Mortel</b></span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="seal-divider" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#C9622A" stroke-width="2"/><circle cx="50" cy="50" r="6" fill="#C9622A"/></svg>
+</div>
+
+<!-- ============ HIERARCHIE ============ -->
+<section class="section" id="hierarchie">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Organisation</span>
+      <h2>La hiérarchie du sanctuaire</h2>
+      <p>Le clan ne se gouverne pas par la force, mais par l'ancienneté du Seuil franchi et la responsabilité qu'on accepte d'en porter.</p>
+    </div>
+
+    <div class="org reveal">
+      <div class="org-row">
+        <div class="org-rank">Gardien du Sceau<span class="count">1 membre</span></div>
+        <div class="org-desc">
+          <p>Détenteur du titre le plus ancien, seul habilité à autoriser l'usage d'une technique de Rang S. Vit en retrait au cœur du sanctuaire et n'apparaît en public que lors des grandes assemblées.</p>
+          <div class="names"><span>Actuel : Kaedo Uchihua</span></div>
+        </div>
+      </div>
+      <div class="org-row">
+        <div class="org-rank">Conseil des Cendres<span class="count">5 membres</span></div>
+        <div class="org-desc">
+          <p>Cinq aînés représentant chacun une branche familiale du clan. Tranchent les conflits internes, valident les unions et statuent sur l'enseignement des techniques de Rang A et au-delà.</p>
+        </div>
+      </div>
+      <div class="org-row">
+        <div class="org-rank">Porteurs Confirmés<span class="count">~40 membres</span></div>
+        <div class="org-desc">
+          <p>Uchihua ayant franchi le Seuil et maîtrisé au moins une technique de Rang B. Ils assurent la garde du Mont Kaen, l'entraînement des cadets et les missions extérieures du clan.</p>
+        </div>
+      </div>
+      <div class="org-row">
+        <div class="org-rank">Cadets<span class="count">~25 membres</span></div>
+        <div class="org-desc">
+          <p>Jeunes membres n'ayant pas encore franchi le Seuil, ou l'ayant franchi récemment. Formés aux techniques de Rang C sous la tutelle d'un Porteur Confirmé.</p>
+        </div>
+      </div>
+      <div class="org-row">
+        <div class="org-rank">Lignées Dormantes<span class="count">Nombre inconnu</span></div>
+        <div class="org-desc">
+          <p>Descendants éloignés du clan, dispersés hors du Mont Kaen, chez qui la braise ne s'est jamais manifestée — ou pas encore. Le clan ne les revendique pas, mais ne les oublie pas non plus.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VESTIGES ============ -->
+<section class="section" id="vestiges">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Vestiges &amp; Artefacts</span>
+      <h2>Ce que le feu a laissé derrière lui</h2>
+      <p>Objets, lieux et symboles que le clan conserve, étudie ou redoute — souvent les trois à la fois.</p>
+    </div>
+
+    <div class="vest-grid reveal">
+      <div class="vest-card">
+        <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#C9622A" stroke-width="1.3"/></svg>
+        <div>
+          <h3>Le Sceau-Mère</h3>
+          <p>Gravé dans la roche du sanctuaire, c'est l'origine du pacte. On dit qu'il chauffe légèrement à chaque naissance dans le clan.</p>
+        </div>
+      </div>
+      <div class="vest-card">
+        <svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" stroke="#C9622A" stroke-width="1.1"/></svg>
+        <div>
+          <h3>L'Enclume Première</h3>
+          <p>Outil du forgeron sans nom, conservé dans la salle du Conseil. Aucun métal n'y a été battu depuis trois générations.</p>
+        </div>
+      </div>
+      <div class="vest-card">
+        <svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16" stroke="#C9622A" stroke-width="1.3"/></svg>
+        <div>
+          <h3>Les Cendres Blanches</h3>
+          <p>Urne scellée contenant les restes du conflit qui rompit l'alliance avec l'Eau-Profonde. Personne ne l'a rouverte depuis l'An 341.</p>
+        </div>
+      </div>
+      <div class="vest-card">
+        <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" fill="#C9622A"/><circle cx="12" cy="12" r="9" stroke="#C9622A" stroke-width="1.1"/></svg>
+        <div>
+          <h3>Le Registre des Seuils</h3>
+          <p>Recense chaque franchissement du Seuil depuis la fondation. Sa dernière page reste, volontairement, à moitié vide.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seal-divider" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#C9622A" stroke-width="2"/><circle cx="50" cy="50" r="6" fill="#C9622A"/></svg>
+</div>
+
+<!-- ============ REJOINDRE ============ -->
+<section class="section" id="rejoindre" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="join">
+      <div class="reveal">
+        <span class="eyebrow">Devenir Uchihua</span>
+        <h2>On n'entre pas dans le clan. On y est reconnu.</h2>
+        <p>Le sang seul ne suffit pas, et il n'est même pas toujours nécessaire. Ce que le Conseil des Cendres cherche chez un postulant, c'est la capacité à porter le poids du pacte sans s'y consumer.</p>
+        <a href="#" class="btn primary">Demander audience au Conseil</a>
+      </div>
+
+      <div class="creed reveal">
+        <span class="eyebrow">Le Serment des Cendres</span>
+        <ol>
+          <li><b>I.</b><span>Tu ne réveilleras pas la braise par colère seule.</span></li>
+          <li><b>II.</b><span>Tu rendras compte de chaque technique de Rang A ou plus au Conseil.</span></li>
+          <li><b>III.</b><span>Tu ne porteras jamais le feu contre un autre porteur du sceau.</span></li>
+          <li><b>IV.</b><span>Tu formeras un cadet avant de prétendre au rang de Porteur Confirmé.</span></li>
+          <li><b>V.</b><span>Tu reviendras mourir au Mont Kaen, où que le feu t'ait mené.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#C9622A" stroke-width="2"/><circle cx="50" cy="50" r="10" fill="#C9622A"/></svg>
+        <span>Clan Uchihua</span>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#accueil">Accueil</a>
+          <a href="#lore">Lore</a>
+          <a href="#techniques">Techniques</a>
+        </div>
+        <div class="footer-col">
+          <h4>Clan</h4>
+          <a href="#hierarchie">Hiérarchie</a>
+          <a href="#vestiges">Vestiges</a>
+          <a href="#rejoindre">Rejoindre</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Clan Uchihua — univers fictif</span>
+      <span>Mont Kaen, territoire des Cendres</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Toggle nav mobile
+  const navtoggle = document.getElementById('navtoggle');
+  const navlinks = document.getElementById('navlinks');
+  navtoggle.addEventListener('click', () => navlinks.classList.toggle('open'));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Filtre techniques
+  const filterBtns = document.querySelectorAll('.tech-filter button');
+  const cards = document.querySelectorAll('.tech-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        const show = (f === 'all' || card.dataset.rank === f);
+        card.style.display = show ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
